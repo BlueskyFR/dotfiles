@@ -128,6 +128,11 @@
 
           # Work
 
+          popaj = {
+            modules = [desktop sddmGreeter work];
+            path = ./hosts/popaj;
+          };
+
           zbook = {
             modules = [desktop sddmGreeter work];
             path = ./hosts/zbook;
