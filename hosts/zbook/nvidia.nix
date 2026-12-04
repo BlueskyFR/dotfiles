@@ -63,11 +63,11 @@ in {
 
       prime = {
         # Use GPU by default if true
-        sync.enable = true;
+        sync.enable = false;
         # OR enable GPU offload
         offload = {
-          enable = false;
-          enableOffloadCmd = false; # Provides `nvidia-offload`
+          enable = true;
+          enableOffloadCmd = true; # Provides `nvidia-offload`
         };
 
         # Make sure to use the correct Bus ID values for your system!
