@@ -66,9 +66,10 @@ end
 --   focus?: bool, true to switch to that workspace after starting (opens silently by default)
 -- }
 local startup_apps = {
-  { cmd = "alacritty",                 workspace = "1", focus = true },
-  { cmd = "code",                      workspace = "2", class = "code" },
-  { cmd = "firefox",                   workspace = "3", class = "firefox" },
+  { cmd = "alacritty",                 workspace = "1",  focus = true },
+  { cmd = "code",                      workspace = "2",  class = "code" },
+  { cmd = "firefox",                   workspace = "3",  class = "firefox" },
+  { cmd = nix.orca,                    workspace = "99", class = "orca" },
 
   -- System tray icons, delayed after Dux Shell start
   { cmd = "sleep 10 && nm-applet" },

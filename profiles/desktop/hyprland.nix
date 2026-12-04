@@ -26,6 +26,7 @@
       python = lib.getExe pkgs.python315;
       ffplay = lib.getExe' pkgs.ffmpeg "ffplay";
       acpilight = lib.getExe pkgs.acpilight;
+      orca = lib.getExe pkgs.llm-agents.orca;
     };
 
     home-manager.users.hugo = {
