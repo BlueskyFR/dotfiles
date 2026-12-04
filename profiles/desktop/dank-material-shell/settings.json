@@ -506,7 +506,7 @@
       "islandBatteryStyle": "ring",
       "islandSatelliteBackground": true,
       "islandNotch": true,
-      "hideOnLastDisplay": true,
+      "hideOnLastDisplay": false,
       "islandMediaAutoSwitch": true,
       "islandFloating": false,
       "islandPlacement": "free",
