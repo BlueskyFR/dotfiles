@@ -43,6 +43,8 @@
     zip
     unzip
     jq
+    # Serial console tool
+    tio
 
     # rofi + rofi themes (gh) + rofimoji
     trashy # trash-cli alternative, usage -> alias rm="trashy"
