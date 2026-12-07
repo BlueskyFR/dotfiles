@@ -20,13 +20,33 @@
         configDir = "${config.xdg.configHome}/claude";
       };
 
-      opencode.enable = true;
+      opencode = {
+        enable = true;
+        package = pkgs.llm-agents.opencode;
+        # Copy our declarative custom settings in other files, imported with env vars, so the original
+        # config files stay writable & managed by opencode. Our settings take precedence though.
+        mutableSettings = true;
+        settings = {
+          plugins = ["oh-my-opencode-slim@latest"];
+        };
+        cli = {
+          debug = {
+            turn_tokens = "verbose";
+          };
+          session = {
+            thinking = "show";
+            grouping = "none";
+            tps = true;
+            permissions = "prompt";
+            verbosity = "high";
+          };
+        };
+      };
     };
 
     home.packages = with pkgs; [
       # TODO: install desktop only on the desktop profile
       llm-agents.claude-desktop
-      opencode-desktop
 
       llm-agents.orca
       # Required to be in path by claude-desktop for the Discord integration
