@@ -151,16 +151,16 @@
       gimp
 
       vlc
-      # Jellyfin: use a much newer build (last release was in 2025 last time I checked!)
-      (jellyfin-desktop.overrideAttrs (oldAttrs: {
-        src = fetchFromGitHub {
-          owner = "jellyfin";
-          repo = "jellyfin-desktop";
-          rev = "2cb4a4456fd29b5b62d825ef0e5df93ed6913328";
-          hash = "sha256-EbDTw7Nzq6JTF3YmIBNizDiPJ8wbc1leREfgCbME3Js=";
-          fetchSubmodules = true;
-        };
-      }))
+      jellyfin-desktop
+      # (jellyfin-desktop.overrideAttrs (oldAttrs: {
+      #   src = fetchFromGitHub {
+      #     owner = "jellyfin";
+      #     repo = "jellyfin-desktop";
+      #     rev = "2cb4a4456fd29b5b62d825ef0e5df93ed6913328";
+      #     hash = "sha256-EbDTw7Nzq6JTF3YmIBNizDiPJ8wbc1leREfgCbME3Js=";
+      #     fetchSubmodules = true;
+      #   };
+      # }))
       # Send notifications
       libnotify # Provides `notify-send`
 
