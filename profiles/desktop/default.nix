@@ -131,7 +131,6 @@
       vivaldi-pkg
       (chromium.override {enableWideVine = true;})
       brave
-      discord
       signal-desktop
       postman
       pavucontrol
@@ -334,6 +333,8 @@
         enable = true;
         package = firefox-pkg;
       };
+
+      discord.enable = true;
     };
 
     services = {
