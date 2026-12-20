@@ -13,7 +13,8 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ./nvidia.nix
+    #./nvidia.nix
+    ./amd-gpu.nix
   ];
 
   # wow.hyprlandGitVersion.enable = true;
@@ -95,22 +96,37 @@
 
   # G213 keyboard leds
   services.udev = {
-    packages = [pkgs.g810-led];
-    # Horizontal RGB wave effect, length 0xAA * 256ms = 43sec
-    # Extra udev rule in case of keyboard plug/unplug
-    # idVendor + idProduct fetched with `cyme` (lsusb)
-    extraRules = ''
-      ACTION=="add", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c336", RUN+="${pkgs.g810-led}/bin/g810-led -fx hwave keys aa"
+    packages = [
+      pkgs.g810-led
 
-      # STM32 DFU (Flysky EL18 STM32 DFU mode access from chromium-based browsers/WebUSB)
-      ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0664", GROUP="users", TAG+="uaccess"
-      # Betaflight STM32
-      # ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{iManufacturer}=="Betaflight", MODE="0664", GROUP="users", TAG+="uaccess"
-      # DFU (Internal bootloader for STM32 and AT32 MCUs)
-      SUBSYSTEM=="usb", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="df11", MODE="0664", TAG+="uaccess"
-      SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0664", TAG+="uaccess"
-      # Add more & check with `lsusb` and `lsusb -v | less`
-    '';
+      # Add our extra rules here instead of inside `extraRules` because files names >= 73-*.rules do not have
+      # their uaccess tags requests honored. See https://github.com/systemd/systemd/issues/4288#issuecomment-348166161
+      (pkgs.writeTextDir "lib/udev/rules.d/70-custom.rules" ''
+        # Horizontal RGB wave effect, length 0xAA * 256ms = 43sec
+        # Extra udev rule in case of keyboard plug/unplug
+        # idVendor + idProduct fetched with `cyme` (lsusb)
+        ACTION=="add", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c336", RUN+="${pkgs.g810-led}/bin/g810-led -fx hwave keys aa"
+
+        # STM32 DFU (Flysky EL18 STM32 DFU mode access from chromium-based browsers/WebUSB)
+        ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0664", GROUP="users", TAG+="uaccess"
+        # Betaflight STM32
+        # ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{iManufacturer}=="Betaflight", MODE="0664", GROUP="users", TAG+="uaccess"
+        # DFU (Internal bootloader for STM32 and AT32 MCUs)
+        SUBSYSTEM=="usb", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="df11", MODE="0664", TAG+="uaccess"
+        SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0664", TAG+="uaccess"
+              
+        # Nuphy Air75 keyboard
+        ## Applied whenever the device is not removed
+        ACTION!="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="19f5", ATTRS{idProduct}=="2620", MODE="0664", TAG+="uaccess"
+        ## Apply the next rule whenever the kernel creates a raw HID (Human Interface Device) in /dev/
+        ## Mode 0660 gives user + group read & write, file will be owned by root:root,
+        ## BUT systemd-logind will dynamically grant access to logged-in users via an ACL (uaccess)!
+        KERNEL=="hidraw*", ATTRS{idVendor}=="19f5", MODE="0660", TAG+="uaccess"
+              
+        # Add more & check with `lsusb` and `lsusb -v | less`;
+        # Reload + trigger the rules after applying with `sudo udevadm control --reload-rules && sudo udevadm trigger`
+      '')
+    ];
   };
 
   networking.firewall.allowedUDPPortRanges = [
